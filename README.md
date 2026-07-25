@@ -10,6 +10,21 @@ The guiding idea is **"watch the message move":** on every page you trigger a me
 
 This is a personal project for learning and portfolio purposes - not a production service.
 
+![Protocol Lab](docs/screenshots/home.png)
+
+<details>
+<summary>More screenshots</summary>
+
+**REST** — compose a request and watch one round-trip resolve: status, timing, size.
+
+![REST paradigm](docs/screenshots/rest.png)
+
+**MCP** — the same task board exposed to a model as curated tools, over the same service layer.
+
+![MCP paradigm](docs/screenshots/mcp.png)
+
+</details>
+
 ## The six paradigms
 
 | Paradigm | What it demonstrates |

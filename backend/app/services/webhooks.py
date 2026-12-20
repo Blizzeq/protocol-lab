@@ -8,8 +8,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.webhooks import WebhookDelivery, WebhookEndpoint, WebhookInbox
-from app.services.exceptions import NotFoundError
-from app.webhooks.security import generate_secret
+from app.services.exceptions import NotFoundError, ServiceError
+from app.webhooks.security import generate_secret, validate_webhook_url
 
 
 async def create_endpoint(
@@ -21,6 +21,10 @@ async def create_endpoint(
     event_types: list[str],
     description: str | None,
 ) -> tuple[WebhookEndpoint, str]:
+    try:
+        validate_webhook_url(url, allow_self_targets=True)
+    except ValueError as exc:
+        raise ServiceError(str(exc)) from exc
     secret = generate_secret()
     endpoint = WebhookEndpoint(
         id=endpoint_id,

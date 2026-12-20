@@ -5,13 +5,22 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from app.webhooks.security import validate_webhook_url
 
 
 class EndpointCreate(BaseModel):
     event_types: list[str] = Field(default_factory=list)
     url: str | None = None  # defaults to the in-app inbox if omitted
     description: str | None = None
+
+    @field_validator("url")
+    @classmethod
+    def _validate_url(cls, value: str | None) -> str | None:
+        if value is None:
+            return value
+        return validate_webhook_url(value, allow_self_targets=True)
 
 
 class EndpointRead(BaseModel):

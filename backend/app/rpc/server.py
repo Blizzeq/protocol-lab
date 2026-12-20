@@ -12,12 +12,6 @@ from __future__ import annotations
 import uuid
 from collections.abc import AsyncIterator
 
-from sqlalchemy import func, select
-
-from app.db.session import get_sessionmaker
-from app.models.task_board import Task, TaskStatus
-from app.realtime.bus import bus
-
 # Importing this module triggers app/rpc/__init__.py first, which puts gen/ on sys.path,
 # so the generated `protocollab.*` imports below resolve.
 from protocollab.v1.greet_connect import (
@@ -32,6 +26,11 @@ from protocollab.v1.greet_pb2 import (
     GreetResponse,
     WatchRequest,
 )
+from sqlalchemy import func, select
+
+from app.db.session import get_sessionmaker
+from app.models.task_board import Task, TaskStatus
+from app.realtime.bus import bus
 
 SERVED_BY = "Protocol Lab (Connect/Python)"
 

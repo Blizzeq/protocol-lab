@@ -1,7 +1,7 @@
 [project]
 name = "protocol-lab-backend"
 version = "0.1.0"
-description = "Protocol Lab — jeden zbiór danych przez wszystkie paradygmaty API (REST, GraphQL, gRPC/Connect, WebSocket, SSE, webhooki, MCP)"
+description = "Protocol Lab - one dataset exposed through every API paradigm (REST, GraphQL, gRPC/Connect, WebSocket, SSE, webhooks, MCP)"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -14,11 +14,11 @@ dependencies = [
     "greenlet>=3.5.2",
     "pwdlib[bcrypt]>=0.3.0",
     "pydantic-settings>=2.14.2",
-    "pyjwt>=2.13.0",
+    "pyjwt>=2.14.0",
     "python-multipart>=0.0.32",
     "slowapi>=0.1.10",
     "sqlalchemy[asyncio]>=2.0.51",
-    "strawberry-graphql[fastapi]>=0.319.0",
+    "strawberry-graphql[fastapi]>=0.326.1",
     "uvicorn[standard]>=0.49.0",
 ]
 
@@ -32,7 +32,7 @@ extend-exclude = ["app/rpc/gen"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "ASYNC"]
-# B008: wywołania w domyślnych argumentach — standardowy idiom FastAPI (Depends(), Query()...)
+# B008: function calls in default arguments are the standard FastAPI idiom (Depends(), Query()...)
 ignore = ["B008"]
 
 [tool.pytest.ini_options]

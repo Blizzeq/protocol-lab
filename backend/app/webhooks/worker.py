@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 from datetime import UTC, datetime, timedelta
 
 import httpx
@@ -16,7 +17,9 @@ from sqlalchemy import select
 
 from app.db.session import get_sessionmaker
 from app.models.webhooks import WebhookDelivery, WebhookEndpoint
-from app.webhooks.security import sign
+from app.webhooks.security import sign, validate_webhook_url
+
+logger = logging.getLogger(__name__)
 
 MAX_ATTEMPTS = 4
 BACKOFF_SECONDS = [1, 2, 4]  # demo-friendly: dead-letter after ~7s of backoff (+ poll latency)
@@ -47,7 +50,22 @@ async def _deliver(delivery: WebhookDelivery, endpoint: WebhookEndpoint) -> None
     }
     delivery.attempts += 1
     try:
-        async with httpx.AsyncClient(timeout=HTTP_TIMEOUT_SECONDS) as client:
+        await asyncio.to_thread(
+            validate_webhook_url,
+            endpoint.url,
+            resolve_dns=True,
+            allow_self_targets=True,
+        )
+    except ValueError as exc:
+        logger.warning("Blocked webhook delivery %s to unsafe URL: %s", delivery.id, exc)
+        delivery.last_response_code = None
+        delivery.status = "dead"
+        delivery.last_error = str(exc)[:500]
+        return
+    try:
+        async with httpx.AsyncClient(
+            timeout=HTTP_TIMEOUT_SECONDS, follow_redirects=False
+        ) as client:
             resp = await client.post(endpoint.url, content=body, headers=headers)
         delivery.last_response_code = resp.status_code
         if 200 <= resp.status_code < 300:
@@ -94,5 +112,5 @@ async def poller() -> None:
         try:
             await process_due_deliveries()
         except Exception:  # noqa: BLE001 - keep the loop alive on transient errors
-            pass
+            logger.exception("Error while processing due webhook deliveries")
         await asyncio.sleep(POLL_INTERVAL_SECONDS)

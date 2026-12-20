@@ -6,7 +6,13 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   // We sync a tiny bit of auth state from localStorage on mount (empty deps, no loop).
-  { rules: { "react-hooks/set-state-in-effect": "off" } },
+  // Terminal-style UI intentionally renders literal "//" labels in JSX text.
+  {
+    rules: {
+      "react-hooks/set-state-in-effect": "off",
+      "react/jsx-no-comment-textnodes": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

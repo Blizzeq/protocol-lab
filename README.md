@@ -2,7 +2,7 @@
 
 > A hobby & learning project: **one dataset, exposed through every modern API paradigm** - built to understand, hands-on, how each protocol actually works.
 
-**🔗 Live (frontend):** **https://protocol-lab-three.vercel.app** - the full UI is browsable. The interactive demos call the FastAPI backend, which isn't publicly hosted yet (Vercel can't run it - see [Status](#status)), so on the live site they won't return data.
+**Live (frontend):** **https://protocol-lab-three.vercel.app** - the full UI is browsable. The interactive demos call the FastAPI backend, which isn't publicly hosted yet (Vercel can't run it - see [Status](#status)), so on the live site they won't return data.
 
 Most apps pick one way to move data and stop there. Protocol Lab takes the opposite approach: it serves **the same collaborative task board** through **REST, GraphQL, WebSocket/SSE, webhooks, gRPC (Connect), and MCP** - all over a single shared service layer. Because every paradigm reads and writes the *same* data, the differences between them become visible by **contrast** rather than from theory.
 
@@ -15,11 +15,11 @@ This is a personal project for learning and portfolio purposes - not a productio
 <details>
 <summary>More screenshots</summary>
 
-**REST** — compose a request and watch one round-trip resolve: status, timing, size.
+**REST** - compose a request and watch one round-trip resolve: status, timing, size.
 
 ![REST paradigm](docs/screenshots/rest.png)
 
-**MCP** — the same task board exposed to a model as curated tools, over the same service layer.
+**MCP** - the same task board exposed to a model as curated tools, over the same service layer.
 
 ![MCP paradigm](docs/screenshots/mcp.png)
 
@@ -116,5 +116,9 @@ All six paradigms are implemented end-to-end over the shared service layer, with
 The **frontend is deployed to Vercel** → **https://protocol-lab-three.vercel.app** (the UI is fully browsable). The interactive demos talk to the FastAPI backend, which Vercel can't host - it's a long-running server with WebSocket/SSE/MCP/gRPC. Hosting it on a long-running platform (e.g. Railway/Render) so the public demo works end-to-end is the next step.
 
 ---
+
+## License
+
+Licensed under the [MIT License](LICENSE).
 
 *Built as a learning project to understand modern API protocols by building each one and watching the same data flow through all of them.*
